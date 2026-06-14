@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.StoreRating.entity.Store;
+import com.example.StoreRating.repositry.StoreRepository;
 import com.example.StoreRating.service.StoreService;
 
 @RestController
@@ -16,7 +17,8 @@ import com.example.StoreRating.service.StoreService;
 public class StoreContoller {
 	@Autowired
     private StoreService storeService;
-
+		@Autowired
+		private StoreRepository storerepository;
     @GetMapping("/all")
     public List<Store> getAllStores(){
 
@@ -28,5 +30,11 @@ public class StoreContoller {
             @RequestParam String name){
 
         return storeService.searchStore(name);
+    }
+    @GetMapping("/address")
+    public List<Store> address(
+            @RequestParam String address){
+
+        return storerepository.findByAddressContainingIgnoreCase(address);
     }
 }

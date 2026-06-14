@@ -1,5 +1,7 @@
 package com.example.StoreRating.service;
 
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -25,5 +27,25 @@ public class AuthService {
         user.setRole(Role.USER);
 
         return userRepository.save(user);
+    }
+    public Users login(
+            String email,
+            String password){
+
+        Users user =
+                userRepository.findByEmail(email);
+
+        if(user == null){
+            throw new RuntimeException(
+                    "Invalid Email");
+        }
+
+        if(!user.getPassword()
+                .equals(password)){
+            throw new RuntimeException(
+                    "Invalid Password");
+        }
+
+        return user;
     }
 }

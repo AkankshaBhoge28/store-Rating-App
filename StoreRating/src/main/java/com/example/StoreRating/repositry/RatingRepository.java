@@ -25,4 +25,20 @@ public interface RatingRepository extends JpaRepository<Rating, Long>{
     WHERE r.store.id=:storeId
     """)
     Double getAverageRating(Long storeId);
+    
+    @Query("""
+    		SELECT r
+    		FROM Rating r
+    		WHERE r.store.owner.id=:ownerId
+    		""")
+    		List<Rating> getRatingsByOwner(
+    		        Long ownerId);
+    
+    @Query("""
+    		SELECT AVG(r.rating)
+    		FROM Rating r
+    		WHERE r.store.owner.id=:ownerId
+    		""")
+    		Double averageByOwner(
+    		        Long ownerId);
 }
